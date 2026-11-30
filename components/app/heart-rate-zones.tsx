@@ -228,32 +228,30 @@ function HeartRateDialog({
       }}
     >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
+      {/* En el celular va arriba y no centrado: el teclado numérico tapa la mitad de abajo de la
+          pantalla y, centrado, dejaba el pulso máximo y «Guardar» debajo del teclado. */}
+      <DialogContent className="top-[calc(env(safe-area-inset-top)+0.75rem)] max-h-[calc(100dvh-1.5rem)] translate-y-0 overflow-y-auto sm:top-[50%] sm:translate-y-[-50%]">
         <DialogHeader>
           <DialogTitle className="text-white">Tus pulsaciones</DialogTitle>
           <DialogDescription>Con estos dos datos calculamos tus zonas. Rober también las va a ver.</DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4 py-1">
-          <NumberField
-            id="fc-reposo"
-            label="Pulso en reposo"
-            hint="Medilo a la mañana, apenas te despertás y antes de levantarte."
-            value={resting}
-            onChange={setResting}
-          />
-          <NumberField
-            id="fc-max"
-            label="Pulso máximo"
-            hint="El de un test de esfuerzo o el más alto que te marcó el reloj."
-            value={max}
-            onChange={setMax}
-          />
+        <div className="flex flex-col gap-3">
+          {/* Lado a lado: así los dos campos y «Guardar» entran arriba del teclado. */}
+          <div className="grid grid-cols-2 gap-3">
+            <NumberField id="fc-reposo" label="En reposo" value={resting} onChange={setResting} />
+            <NumberField id="fc-max" label="Máximo" value={max} onChange={setMax} />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            <span className="text-foreground">Reposo:</span> medilo a la mañana, apenas te despertás.{' '}
+            <span className="text-foreground">Máximo:</span> el de un test de esfuerzo o el más alto que te marcó
+            el reloj.
+          </p>
           {age !== null && (
             <button
               type="button"
               onClick={() => setMax(String(estimateMaxHeartRate(age)))}
-              className="-mt-2 self-start text-xs font-medium text-brand-orange hover:underline"
+              className="self-start text-xs font-medium text-brand-orange hover:underline"
             >
               No lo sé: estimarlo por mi edad ({estimateMaxHeartRate(age)} ppm)
             </button>
@@ -286,11 +284,10 @@ function HeartRateDialog({
 }
 
 function NumberField({
-  id, label, hint, value, onChange,
+  id, label, value, onChange,
 }: {
   id: string;
   label: string;
-  hint: string;
   value: string;
   onChange: (v: string) => void;
 }) {
@@ -308,11 +305,11 @@ function NumberField({
           maxLength={3}
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/\D/g, ''))}
-          className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none"
+          // 16 px: con menos, el iPhone hace zoom al tocar el campo.
+          className="min-w-0 flex-1 bg-transparent text-base text-white outline-none"
         />
         <span className="text-xs text-muted-foreground">ppm</span>
       </div>
-      <p className="text-xs text-muted-foreground">{hint}</p>
     </div>
   );
 }
