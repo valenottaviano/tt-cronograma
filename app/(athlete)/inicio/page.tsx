@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { addDays, differenceInCalendarDays, format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Bandage, ChevronRight, FileHeart, Flag, Moon, Plane, QrCode, Receipt, TreePalm, User, UserRoundPen } from 'lucide-react';
+import { HeartRateZones } from '@/components/app/heart-rate-zones';
 import { InstallAppCard } from '@/components/app/install-app-card';
 import { InsuranceIntro } from '@/components/app/insurance-intro';
 import { MedicalCertificateDialog } from '@/components/medical-certificate-dialog';
@@ -291,6 +292,11 @@ export default async function InicioPage({ searchParams }: { searchParams: Promi
               </div>
             </div>
           </section>
+
+          {/* `undefined` = panel viejo sin pulsaciones: no se muestra. */}
+          {profile && profile.heartRate !== undefined && (
+            <HeartRateZones heartRate={profile.heartRate} birthDate={profile.birthDate} variant="home" />
+          )}
 
           {/* Lo que corrió esta semana, debajo de lo que tenía planificado. */}
           <StravaStatsCards state={strava} today={today} part="week" />

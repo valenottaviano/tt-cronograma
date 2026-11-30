@@ -30,21 +30,29 @@ function ageFrom(birthDate: string | null | undefined): number | null {
 export function HeartRateZones({
   heartRate: initial,
   birthDate,
+  variant = 'profile',
 }: {
   heartRate: HeartRate | null;
   birthDate?: string | null;
+  /** `home`: el mismo medidor más compacto, con el título como las otras secciones de Inicio. */
+  variant?: 'profile' | 'home';
 }) {
   const [heartRate, setHeartRate] = useState(initial);
+  const home = variant === 'home';
 
   return (
-    <section className="space-y-3">
-      <div>
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Zonas de pulso</h2>
-        <p className="mt-1 text-xs text-muted-foreground">Calculadas con tu frecuencia cardíaca de reserva.</p>
-      </div>
+    <section className={home ? 'space-y-2' : 'space-y-3'}>
+      {home ? (
+        <h2 className="px-1 text-sm font-black uppercase italic tracking-wider">Tus zonas de pulso</h2>
+      ) : (
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Zonas de pulso</h2>
+          <p className="mt-1 text-xs text-muted-foreground">Calculadas con tu frecuencia cardíaca de reserva.</p>
+        </div>
+      )}
       <div className="rounded-2xl border border-border bg-neutral-900 p-4">
         {heartRate ? (
-          <ZonesMeter heartRate={heartRate} />
+          home ? <ZonesStrip heartRate={heartRate} /> : <ZonesMeter heartRate={heartRate} />
         ) : (
           <div className="flex items-start gap-3">
             <HeartPulse className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
@@ -61,7 +69,10 @@ export function HeartRateZones({
             heartRate ? (
               <button
                 type="button"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-orange hover:underline"
+                className={cn(
+                  'inline-flex items-center gap-1.5 font-medium text-brand-orange hover:underline',
+                  home ? 'mt-3 text-xs' : 'mt-4 text-sm',
+                )}
               >
                 <Pencil className="h-3.5 w-3.5" /> Cambiar mis pulsaciones
               </button>
@@ -119,6 +130,34 @@ function ZonesMeter({ heartRate }: { heartRate: HeartRate }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Para Inicio: las 5 zonas en una fila, de la más suave a la más intensa. */
+function ZonesStrip({ heartRate }: { heartRate: HeartRate }) {
+  const zones = heartRateZones(heartRate);
+  return (
+    <div className="space-y-3">
+      <p className="text-xs text-muted-foreground">
+        Reposo <span className="font-semibold text-foreground tabular-nums">{heartRate.resting}</span>
+        {' · '}Reserva <span className="font-semibold text-foreground tabular-nums">{heartRate.max - heartRate.resting}</span>
+        {' · '}Máx. <span className="font-semibold text-foreground tabular-nums">{heartRate.max}</span> ppm
+      </p>
+      <div className="grid grid-cols-5 gap-1.5">
+        {zones.map((z) => (
+          <div key={z.zone} className="overflow-hidden rounded-lg bg-neutral-800/60 text-center">
+            <div className={cn('py-1 text-xs font-black text-neutral-950', z.color)}>Z{z.zone}</div>
+            <div className="px-0.5 py-1.5">
+              <p className={cn('text-sm font-bold leading-tight tabular-nums', z.text)}>{z.low}</p>
+              <p className="text-[10px] leading-tight text-muted-foreground tabular-nums">a {z.high}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="text-[11px] text-muted-foreground">
+        {zones.map((z) => `Z${z.zone} ${z.name.toLowerCase()}`).join(' · ')}
+      </p>
     </div>
   );
 }
