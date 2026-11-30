@@ -103,6 +103,8 @@ export interface AthleteProfile {
   birthDate?: string | null;
   /** Apto médico; `null` = no lo subió; ausente = panel viejo. */
   medical?: MedicalCertificate | null;
+  /** Pulso máximo y en reposo para las zonas; `null` = no los cargó; ausente = panel viejo. */
+  heartRate?: { max: number; resting: number } | null;
 }
 
 export type MedicalStatus = 'valid' | 'expiring' | 'expired';

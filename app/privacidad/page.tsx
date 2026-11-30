@@ -14,7 +14,7 @@ export const metadata: Metadata = {
  * dato o un servicio nuevo que procese datos de los atletas, actualizarla
  * (y la fecha de abajo).
  */
-const UPDATED = "12 de noviembre de 2026";
+const UPDATED = "30 de noviembre de 2026";
 const RESPONSIBLE = "Roberto Parodi";
 const EMAIL = "rparodi26@gmail.com";
 
@@ -75,6 +75,10 @@ export default function PrivacyPage() {
               <li>
                 <strong className="text-white">Apto médico:</strong> la foto o el PDF que subís y la fecha en que lo firmó
                 el médico. Ver «Apto médico» más abajo.
+              </li>
+              <li>
+                <strong className="text-white">Pulsaciones:</strong> el pulso máximo y en reposo que cargás en tu perfil
+                para calcular tus zonas de entrenamiento. Las ve sólo el coach y las podés borrar cuando quieras.
               </li>
               <li>
                 <strong className="text-white">Solicitud de ingreso:</strong> las respuestas del formulario de «Sumate», si lo
@@ -194,7 +198,9 @@ export default function PrivacyPage() {
               in private storage (only the latest one), and deleted when they leave or ask. Tokens are stored
               encrypted, and disconnecting deletes the related data immediately. Data is stored on our own server;
               the website is hosted on Vercel and account emails are sent through Resend. To access, correct, export or
-              delete your data, or withdraw consent, email {EMAIL}.
+              delete your data, or withdraw consent, email {EMAIL}. Athletes may also enter their maximum and
+              resting heart rate to see their training zones; the coach sees them too, and they can be deleted at any
+              time from the app.
             </p>
           </section>
         </article>

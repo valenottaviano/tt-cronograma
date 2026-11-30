@@ -4,6 +4,7 @@ import { ProfileMenu } from '@/components/app/profile-menu';
 import { RefreshOnReturn } from '@/components/app/refresh-on-return';
 import { ProfileView } from '@/components/profile-view';
 import { TrainingPrefs } from '@/components/app/training-prefs';
+import { HeartRateZones } from '@/components/app/heart-rate-zones';
 import { LinkedAppFlash } from '@/components/app/linked-app-flash';
 import { CorosProfileRow } from '@/components/coros/coros-profile-row';
 import { GarminProfileRow } from '@/components/garmin/garmin-profile-row';
@@ -43,6 +44,9 @@ export default async function PerfilPage({ searchParams }: { searchParams: Promi
         }
       />
       {profile && <TrainingPrefs hasGym={profile.hasGym} hasBike={profile.hasBike} />}
+      {profile && profile.heartRate !== undefined && (
+        <HeartRateZones heartRate={profile.heartRate} birthDate={profile.birthDate} />
+      )}
       {linkedApps && (
         <section className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Apps vinculadas</h2>
