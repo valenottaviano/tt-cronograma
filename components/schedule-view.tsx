@@ -23,6 +23,7 @@ import {
 import { SendToGarminButton } from "@/components/garmin/send-to-garmin";
 import { SendToCorosButton } from "@/components/coros/send-to-coros";
 import { downloadFile } from "@/lib/download-file";
+import { PersonalAttachment } from "@/components/app/personal-attachment";
 import { shareOrDownloadImage } from "@/lib/share-image";
 import { toast } from "sonner";
 import { AppHeader } from "@/components/app/app-header";
@@ -632,6 +633,7 @@ export function MobileDayCard({
   const hasDetails = !isRest && (
     day?.variant?.notes ||
     day?.note ||
+    day?.attachment ||
     day?.fileUrl ||
     day?.variantFileUrl ||
     day?.workout?.link ||
@@ -725,6 +727,7 @@ export function MobileDayCard({
                 </p>
               )}
               {day?.note && <CoachNote note={day.note} />}
+              {day?.attachment && <PersonalAttachment attachment={day.attachment} />}
               <AttachmentLinks
                 fileUrl={day?.fileUrl}
                 variantFileUrl={day?.variantFileUrl}
@@ -747,6 +750,7 @@ export function MobileDayCard({
                     <p className="text-sm text-neutral-200 leading-relaxed mt-1">{extra.workout.description}</p>
                   )}
                   {extra.note && <CoachNote note={extra.note} />}
+                  {extra.attachment && <PersonalAttachment attachment={extra.attachment} />}
                   <AttachmentLinks
                     fileUrl={extra.fileUrl}
                     variantFileUrl={extra.variantFileUrl}
@@ -771,6 +775,7 @@ export function MobileDayCard({
                         <p className="text-sm text-neutral-200 leading-relaxed mt-1">{opt.workout.description}</p>
                       )}
                       {opt.note && <CoachNote note={opt.note} />}
+                      {opt.attachment && <PersonalAttachment attachment={opt.attachment} />}
                       <AttachmentLinks
                         fileUrl={opt.fileUrl}
                         variantFileUrl={opt.variantFileUrl}

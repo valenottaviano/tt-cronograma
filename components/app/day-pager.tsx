@@ -7,10 +7,11 @@ import { es } from 'date-fns/locale';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, ChevronRight, Moon, Plus } from 'lucide-react';
 import { FitPreview } from '@/components/app/fit-preview';
+import { PersonalAttachment } from '@/components/app/personal-attachment';
 import { RouteMap } from '@/components/app/route-map';
 import { AttachmentLinks, CoachNote } from '@/components/schedule-view';
 import { gpxProxyUrl, isGpxUrl } from '@/lib/gpx-proxy-url';
-import type { OptionalDay, Schedule, Variant, Workout } from '@/lib/coachApi';
+import type { OptionalDay, PersonalAttachment as Attachment, Schedule, Variant, Workout } from '@/lib/coachApi';
 import { dayExtras, dayOn, isTrainingDay, parseLocalDate, sessionTitle, todayInArgentina } from '@/lib/athlete-days';
 
 const SWIPE_DISTANCE = 70;
@@ -113,6 +114,7 @@ export function DayPager({ schedules, initialFecha }: { schedules: Schedule[]; i
                     workout={day.workout!}
                     variant={day.variant}
                     note={day.note}
+                    attachment={day.attachment}
                     fileUrl={day.fileUrl}
                     variantFileUrl={day.variantFileUrl}
                     variantFitUrl={day.variantFitUrl}
@@ -169,6 +171,7 @@ function ExerciseFromSlot({ slot, date, showTitle }: { slot: OptionalDay; date: 
       workout={slot.workout}
       variant={slot.variant}
       note={slot.note}
+      attachment={slot.attachment}
       fileUrl={slot.fileUrl}
       variantFileUrl={slot.variantFileUrl}
       variantFitUrl={slot.variantFitUrl}
@@ -180,11 +183,12 @@ function ExerciseFromSlot({ slot, date, showTitle }: { slot: OptionalDay; date: 
 
 /** Un ejercicio con todo lo que tiene: km, consignas, nota del coach, recorrido y adjuntos. */
 function Exercise({
-  workout, variant, note, fileUrl, variantFileUrl, variantFitUrl, date, showTitle,
+  workout, variant, note, attachment, fileUrl, variantFileUrl, variantFitUrl, date, showTitle,
 }: {
   workout: Workout;
   variant: Variant | null;
   note?: string | null;
+  attachment?: Attachment | null;
   fileUrl: string | null;
   variantFileUrl: string | null;
   variantFitUrl?: string | null;
@@ -194,7 +198,9 @@ function Exercise({
 }) {
   // Roberto a veces sube el GPX como archivo del ejercicio y no de la variante:
   // también se dibuja, pero si están los dos manda el recorrido de la variante.
-  const mapUrl = variantFileUrl ?? (fileUrl && isGpxUrl(fileUrl) ? fileUrl : null);
+  // Y si Rober le subió un GPX a este atleta para este ejercicio, manda ese.
+  const personalGpx = attachment?.kind === 'gpx' ? attachment.url : null;
+  const mapUrl = personalGpx ?? variantFileUrl ?? (fileUrl && isGpxUrl(fileUrl) ? fileUrl : null);
   return (
     <div className="space-y-3">
       {showTitle && <h2 className="text-xl font-bold leading-snug">{workout.name}</h2>}
@@ -213,6 +219,7 @@ function Exercise({
         <p className="whitespace-pre-line text-sm leading-relaxed text-neutral-300">{workout.description}</p>
       )}
       {note && <CoachNote note={note} />}
+      {attachment && <PersonalAttachment attachment={attachment} />}
       {mapUrl && <RouteMap gpxUrl={gpxProxyUrl(mapUrl)} />}
       {variantFitUrl && <FitPreview url={gpxProxyUrl(variantFitUrl)} showRoute={!mapUrl} />}
       <AttachmentLinks

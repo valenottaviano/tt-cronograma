@@ -258,6 +258,8 @@ export interface Day {
   variantFitUrl?: string | null;
   /** Comentario del coach sobre este ejercicio puntual. */
   note?: string | null;
+  /** Imagen o GPX que el coach le cargó a ESTE atleta en este ejercicio. */
+  attachment?: PersonalAttachment | null;
   /**
    * Ejercicios que son parte de la MISMA sesión que el principal
    * ("Fondo + Movilidad"). A diferencia de `optionals`, no son opcionales.
@@ -288,6 +290,16 @@ export interface Variant {
   fitWorkout?: unknown;
 }
 
+/**
+ * Adjunto personal: el coach lo sube al revisar la planilla de un atleta y sólo
+ * está en la copia de ese atleta. `url` es firmada; se baja por el proxy.
+ */
+export interface PersonalAttachment {
+  kind: 'image' | 'gpx';
+  name: string;
+  url: string;
+}
+
 /** Slot de ejercicio: se usa tanto para `optionals` como para `extras`. */
 export interface OptionalDay {
   workoutId: string;
@@ -300,6 +312,8 @@ export interface OptionalDay {
   variantFitUrl?: string | null;
   /** Comentario del coach sobre este ejercicio puntual. */
   note?: string | null;
+  /** Imagen o GPX que el coach le cargó a ESTE atleta en este ejercicio. */
+  attachment?: PersonalAttachment | null;
 }
 
 // ─── Race types ───────────────────────────────────────────────────────────────
